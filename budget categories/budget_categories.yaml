@@ -1,0 +1,40 @@
+# Budget Categories
+# Source: budget categories screenshot.png
+# Structure: Main Category -> Subcategories (grouped by needs/wants where applicable)
+
+Inflow:
+  - Eastman
+  - SLB
+  - Cash
+  - Venmo
+
+Outflow:
+  Spending:
+    Needs:
+      - Rent
+      - Utilities (elec, wifi)
+      - Debt Payment
+      - Insurance (car, renters, dr. apt)
+      - Car (gas)
+      - Car (maint, reg)
+      - Groceries
+      - Gym
+      - Education
+      - Phone
+
+    Wants:
+      - Shopping
+      - Eating Out
+      - Alcohol/going out
+      - Gifts
+      - Movies
+      - Subscriptions (see Budget)
+      - Travel
+      - Donation
+      - Nails / Haircut
+
+  Investments:
+    - Roth IRA
+    - Robinhood
+    - Coinbase
+    - Ally
