@@ -6,19 +6,22 @@ from dotenv import load_dotenv
 from collections import defaultdict
 from openai import OpenAI  # Updated import
 
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # Load environment variables (create a .env file with OPENAI_API_KEY=your_key)
-load_dotenv()
+load_dotenv(os.path.join(PROJECT_ROOT, ".env"))
 
 # OpenAI model options
 OPENAI_MODELS = {
-    "GPT4_MINI": "gpt-4o-mini",
+    "GPT5_MINI": "gpt-5-mini",
+    "GPT5": "gpt-5",
+    "GPT4_5": "gpt-4.5-preview",
     "GPT4O": "gpt-4o",
-    "GPT4_1": "gpt-4-1106-preview",           
-    "GPT4_1_MINI": "gpt-4-1106-vision-preview" 
+    "GPT4O_MINI": "gpt-4o-mini"
 }
 
 # Current Model
-CURRENT_MODEL = OPENAI_MODELS["GPT4_1"]
+CURRENT_MODEL = OPENAI_MODELS["GPT5_MINI"]
 
 # Configure OpenAI API with new client format
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -239,9 +242,7 @@ def export_to_csv(categorized, file_paths):
     timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     output_filename = f"budget_summary_{timestamp}.csv"
     
-    # Get the directory of this script and create outputs directory if it doesn't exist
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(script_dir, "outputs")
+    output_dir = os.path.join(PROJECT_ROOT, "outputs")
     os.makedirs(output_dir, exist_ok=True)
     
     output_path = os.path.join(output_dir, output_filename)
@@ -385,11 +386,8 @@ def export_to_csv(categorized, file_paths):
     return output_path
 
 def main():
-    # Get the directory of this script
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    
     # Check for CSV files in the accounts subdirectory
-    accounts_dir = os.path.join(script_dir, "accounts")
+    accounts_dir = os.path.join(PROJECT_ROOT, "accounts")
     csv_files = [f for f in os.listdir(accounts_dir) if f.endswith('.CSV') or f.endswith('.csv')]
     
     if not csv_files:

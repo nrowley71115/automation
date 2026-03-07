@@ -71,7 +71,7 @@ echo "OPENAI_API_KEY=your_api_key_here" > .env
 source venv/bin/activate
 
 # Run the main script
-python budget.py
+python src/budget.py
 ```
 
 ### Step 3: Select Files and Process
@@ -90,7 +90,7 @@ The tool comes with predefined categories that you can customize:
 - **Unknown**: Uncategorized transactions
 
 ### Customizing Categories
-Edit the `BUDGET_CATEGORIES` dictionary in `budget.py`:
+Edit the `BUDGET_CATEGORIES` dictionary in `src/budget.py`:
 
 ```python
 BUDGET_CATEGORIES = {
@@ -112,10 +112,10 @@ The tool generates a detailed CSV file with:
 ## Utilities
 
 ### Format Numbers Tool
-`format_numbers.py` - Converts negative numbers to Excel sum formulas and copies to clipboard.
+`src/format_numbers.py` - Converts negative numbers to Excel sum formulas and copies to clipboard.
 
 ```bash
-python format_numbers.py
+python src/format_numbers.py
 ```
 
 ## Why This Approach?

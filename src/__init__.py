@@ -1,0 +1,1 @@
+"""Budget automation source package."""
